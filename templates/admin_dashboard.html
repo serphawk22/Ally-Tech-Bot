@@ -328,57 +328,7 @@
             </table>
         </div>
 
-        <!-- ══════ Student Registrations ══════ -->
-        <div class="section">
-            <div class="section-title">
-                Latest Student Registrations
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 8px;">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <label style="font-size: 0.8rem; color: var(--text-dim); font-weight: 600;">From:</label>
-                    <input type="date" id="filter-from" style="padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px; font-family: inherit; font-size: 0.85rem;">
-                </div>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <label style="font-size: 0.8rem; color: var(--text-dim); font-weight: 600;">To:</label>
-                    <input type="date" id="filter-to" style="padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px; font-family: inherit; font-size: 0.85rem;">
-                </div>
-                <div style="display: flex; gap: 6px;">
-                    <button onclick="setFilter('today')" class="btn-add" style="background: var(--accent); font-size: 0.75rem; padding: 5px 10px;">Today</button>
-                    <button onclick="setFilter('month')" class="btn-add" style="background: var(--accent); font-size: 0.75rem; padding: 5px 10px;">This Month</button>
-                    <button onclick="setFilter('year')" class="btn-add" style="background: var(--accent); font-size: 0.75rem; padding: 5px 10px;">This Year</button>
-                    <button onclick="setFilter('all')" class="btn-add" style="background: var(--text-dim); font-size: 0.75rem; padding: 5px 10px;">All Time</button>
-                </div>
-                <button onclick="downloadCSV()" class="btn-add" style="background: #2563eb; margin-left: auto; font-size: 0.85rem; padding: 8px 16px;">Download CSV</button>
-            </div>
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>S.No</th>
-                            <th>Student Name</th>
-                            <th>Email Address</th>
-                            <th>Phone</th>
-                            <th>Qualification</th>
-                            <th>Interest</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for reg in registrations %}
-                        <tr>
-                            <td style="color: var(--text-dim); font-size: 0.9rem;">{{ loop.index }}</td>
-                            <td><strong>{{ reg[1] }}</strong></td>
-                            <td>{{ reg[2] }}</td>
-                            <td>{{ reg[3] }}</td>
-                            <td><span class="badge">{{ reg[6] }}</span></td>
-                            <td><span class="badge">{{ reg[4] }}</span></td>
-                            <td style="color: var(--text-dim); font-size: 0.8rem;">{{ reg[5] }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
+
 
         <!-- ══════ Admin Access & Sharing ══════ -->
         <div class="section">

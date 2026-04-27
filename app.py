@@ -79,14 +79,7 @@ def admin_dashboard():
     # Load rules from Google Sheets
     rules = load_dynamic_rules()
     
-    # Load registrations
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM registrations ORDER BY registered_at DESC")
-    regs = cursor.fetchall()
-    conn.close()
-    
-    return render_template("admin_dashboard.html", rules=rules, registrations=regs)
+    return render_template("admin_dashboard.html", rules=rules)
 
 @app.route("/admin/save_rules", methods=["POST"])
 def save_rules():

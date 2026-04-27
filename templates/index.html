@@ -45,7 +45,7 @@
 <body>
 
     <!-- ═══════ Registration Overlay ═══════ -->
-    <div id="reg-overlay">
+    <div id="reg-overlay" class="hidden">
         <div id="reg-card">
             <div class="reg-corner-actions">
                 <a href="https://www.google.com/maps/search/Ally+Tech+Services" target="_blank" class="loc-btn"
@@ -118,7 +118,7 @@
     </div>
 
     <!-- ═══════ Chat App (hidden until registered) ═══════ -->
-    <div id="app" class="hidden">
+    <div id="app">
         <header>
             <div class="header-left">
                 <img src="/static/logo.png" alt="Ally Tech Logo" class="brand-logo chat-brand">
@@ -174,7 +174,13 @@
         const regError = document.getElementById('reg-error');
         const appEl = document.getElementById('app');
         const themeToggle = document.getElementById('theme-toggle');
-        let userName = '';
+        let userName = 'Guest';
+
+        // Initial Welcome Message
+        window.addEventListener('DOMContentLoaded', () => {
+            addMsg(`Hi there! 👋 I'm <strong>AllyBot</strong>, your Training Institute Assistant. <br><br>How can I help you today? You can ask me about <strong>courses</strong>, <strong>fees</strong>, <strong>durations</strong>, or <strong>placements</strong>!`, 'bot');
+            document.getElementById('user-input').focus();
+        });
 
         // Theme Toggle Logic
         function updateThemeIcons() {
